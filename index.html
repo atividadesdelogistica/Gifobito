@@ -4,23 +4,69 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Obito</title>
+<title>Obito GIF</title>
+
 <style>
 body {
   margin: 0;
-  background: black;
+  background: #000;
+  color: white;
+  font-family: Arial, sans-serif;
   display: flex;
+  flex-direction: column;
   justify-content: center;
   align-items: center;
   min-height: 100vh;
+  gap: 25px;
 }
+
 img {
-  max-width: 100%;
-  max-height: 100vh;
+  max-width: 95%;
+  max-height: 65vh;
+  object-fit: contain;
+}
+
+button {
+  background: white;
+  color: black;
+  border: none;
+  border-radius: 10px;
+  padding: 15px 30px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
 }
 </style>
 </head>
+
 <body>
-<img src="https://www.image2url.com/r2/default/gifs/1797136613890-d77edfbf-deb7-44a6-b095-33c330522255.gif">
+
+<img src="https://www.image2url.com/r2/default/gifs/1797136613890-d77edfbf-deb7-44a6-b095-33c330522255.gif" alt="GIF do Obito">
+
+<button onclick="baixarGif()">BAIXAR GIF</button>
+
+<script>
+async function baixarGif() {
+  const url = "https://www.image2url.com/r2/default/gifs/1797136613890-d77edfbf-deb7-44a6-b095-33c330522255.gif";
+
+  try {
+    const resposta = await fetch(url);
+    if (!resposta.ok) throw new Error("Falha no download");
+
+    const arquivo = await resposta.blob();
+    const link = document.createElement("a");
+    const endereco = URL.createObjectURL(arquivo);
+
+    link.href = endereco;
+    link.download = "obito.gif";
+    link.click();
+
+    URL.revokeObjectURL(endereco);
+  } catch (erro) {
+    window.open(url, "_blank");
+  }
+}
+</script>
+
 </body>
 </html>
