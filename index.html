@@ -2,71 +2,122 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Obito GIF</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<style>
-body {
-  margin: 0;
-  background: #000;
-  color: white;
-  font-family: Arial, sans-serif;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  min-height: 100vh;
-  gap: 25px;
-}
+  <title>Obito GIF</title>
 
-img {
-  max-width: 95%;
-  max-height: 65vh;
-  object-fit: contain;
-}
+  <style>
+    * {
+      box-sizing: border-box;
+    }
 
-button {
-  background: white;
-  color: black;
-  border: none;
-  border-radius: 10px;
-  padding: 15px 30px;
-  font-size: 16px;
-  font-weight: bold;
-  cursor: pointer;
-}
-</style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #000;
+      color: #fff;
+      font-family: Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 25px;
+      padding: 20px;
+    }
+
+    h1 {
+      font-size: 25px;
+      letter-spacing: 3px;
+    }
+
+    .gif {
+      width: 100%;
+      max-width: 450px;
+      max-height: 65vh;
+      object-fit: contain;
+    }
+
+    button {
+      background: #fff;
+      color: #000;
+      border: none;
+      border-radius: 10px;
+      padding: 16px 35px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+
+    #status {
+      font-size: 13px;
+      color: #aaa;
+    }
+  </style>
 </head>
 
 <body>
 
-<img src="https://www.image2url.com/r2/default/gifs/1797136613890-d77edfbf-deb7-44a6-b095-33c330522255.gif" alt="GIF do Obito">
+  <h1>OBITO</h1>
 
-<button onclick="baixarGif()">BAIXAR GIF</button>
+  <img
+    class="gif"
+    src="https://www.image2url.com/r2/default/gifs/1797136613890-d77edfbf-deb7-44a6-b095-33c330522255.gif"
+    alt="GIF animado do Obito"
+  >
 
-<script>
-async function baixarGif() {
-  const url = "https://www.image2url.com/r2/default/gifs/1797136613890-d77edfbf-deb7-44a6-b095-33c330522255.gif";
+  <button id="download">BAIXAR GIF</button>
 
-  try {
-    const resposta = await fetch(url);
-    if (!resposta.ok) throw new Error("Falha no download");
+  <p id="status"></p>
 
-    const arquivo = await resposta.blob();
-    const link = document.createElement("a");
-    const endereco = URL.createObjectURL(arquivo);
+  <script>
+    const gifURL =
+      "https://www.image2url.com/r2/default/gifs/1797136613890-d77edfbf-deb7-44a6-b095-33c330522255.gif";
 
-    link.href = endereco;
-    link.download = "obito.gif";
-    link.click();
+    const botao = document.getElementById("download");
+    const status = document.getElementById("status");
 
-    URL.revokeObjectURL(endereco);
-  } catch (erro) {
-    window.open(url, "_blank");
-  }
-}
-</script>
+    botao.addEventListener("click", async () => {
+      botao.disabled = true;
+      botao.textContent = "BAIXANDO...";
+      status.textContent = "Preparando o GIF original...";
+
+      try {
+        const resposta = await fetch(gifURL);
+
+        if (!resposta.ok) {
+          throw new Error("Não foi possível acessar o GIF.");
+        }
+
+        const arquivo = await resposta.blob();
+
+        const arquivoURL = URL.createObjectURL(arquivo);
+        const link = document.createElement("a");
+
+        link.href = arquivoURL;
+        link.download = "obito.gif";
+
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+
+        setTimeout(() => URL.revokeObjectURL(arquivoURL), 10000);
+
+        status.textContent = "Download solicitado!";
+      } catch (erro) {
+        status.textContent =
+          "O servidor bloqueou o download direto. Tente abrir o GIF original.";
+      } finally {
+        botao.disabled = false;
+        botao.textContent = "BAIXAR GIF";
+      }
+    });
+  </script>
 
 </body>
 </html>
